@@ -1,37 +1,20 @@
 =========================
-Announcing NumExpr 2.14.2
+ellmender-numexpr 2.14.3
 =========================
 
-Hi everyone,
-
-NumExpr 2.14.2 is a maintenance release with several bug fixes, a new
-``disable_cache`` option for ``evaluate()``, and updated build/CI support
-(Windows ARM64 wheels, dropped Python 3.10, no more free-threaded 3.13
-wheels).
+ellmender-numexpr 2.14.3 is an unofficial release of the NumExpr fork
+maintained by the ellmender. It includes upstream hardening for expression
+sanitization in ``evaluate()``. The Python import is still ``numexpr``.
 
 Project documentation is available at:
 
 https://numexpr.readthedocs.io/
 
-Changes from 2.14.1 to 2.14.2
+Changes from 2.14.2 to 2.14.3
 -----------------------------
 
-* Added a ``disable_cache`` parameter to ``evaluate()`` to bypass the
-  internal expression cache. Thanks to 27rabbitlt.
-* Added Windows ARM64 wheel builds.
-* Dropped support for Python 3.10.
-* No longer build free-threaded Python 3.13 wheels, matching NumPy's own
-  support.
-* Avoid keeping arrays passed as ``out=`` alive in the ``re_evaluate`` cache
-  (#558).
-* Guarded out-of-range shift counts (shift amount >= bit width) in the
-  integer ``<<``/``>>`` opcodes, which was undefined behavior in C and could
-  return garbage results. Thanks to uwezkhan (#559).
-* Fixed ``run_interpreter()`` unconditionally returning success even when
-  the VM engine failed, so execution errors are now correctly raised
-  instead of silently discarded (#557).
-* Fixed a reference leak of ``constsig`` on the allocation-failure path in
-  ``NumExpr_init()`` (#561).
+* Validate sanitized expressions before evaluation in both cached and
+  uncached modes. See ``RELEASE_NOTES.rst`` for changes to error reporting.
 
 What's Numexpr?
 ---------------
@@ -55,13 +38,9 @@ don't want to adopt other solutions requiring more heavy dependencies.
 Where I can find Numexpr?
 -------------------------
 
-The project is hosted at GitHub in:
-
-https://github.com/pydata/numexpr
-
-You can get the packages from PyPI as well (but not for RC releases):
-
-http://pypi.python.org/pypi/numexpr
+The fork is hosted at https://github.com/ellmender/numexpr. The original
+project is at https://github.com/pydata/numexpr. The fork distribution
+is named ``ellmender-numexpr`` and this release is intended for TestPyPI.
 
 Documentation is hosted at:
 

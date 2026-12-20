@@ -3,12 +3,11 @@ NumExpr: Fast numerical expression evaluator for NumPy
 ======================================================
 
 :Author: David M. Cooke, Francesc Alted, and others.
-:Maintainer: Francesc Alted
-:Contact: faltet@gmail.com
-:URL: https://github.com/pydata/numexpr
+:Maintainer: ellmender
+:URL: https://github.com/ellmender/numexpr
 :Documentation: http://numexpr.readthedocs.io/en/latest/
-:GitHub Actions: |actions|
-:PyPi: |version|
+:Upstream GitHub Actions: |actions|
+:Upstream PyPI: |version|
 :DOI: |doi|
 :readthedocs: |docs|
 
@@ -23,6 +22,10 @@ NumExpr: Fast numerical expression evaluator for NumPy
 .. |version| image:: https://img.shields.io/pypi/v/numexpr
         :target: https://pypi.python.org/pypi/numexpr
 
+
+This is an unofficial fork maintained by the ellmender. The original project
+is `pydata/numexpr <https://github.com/pydata/numexpr>`_. The fork distribution
+is named ``ellmender-numexpr`` and its Python import is ``numexpr``.
 
 WARNING: FUNDING IS NEEDED
 --------------------------
@@ -80,16 +83,13 @@ Installation
 From wheels
 ^^^^^^^^^^^
 
-NumExpr is available for install via `pip` for a wide range of platforms and
-Python versions (which may be browsed at: https://pypi.org/project/numexpr/#files).
-Installation can be performed as::
+The fork is intended for TestPyPI. Install NumPy from your regular package
+index first, then install a published fork release from TestPyPI::
 
-    pip install numexpr
+    python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ellmender-numexpr
 
-If you are using the Anaconda or Miniconda distribution of Python you may prefer
-to use the `conda` package manager in this case::
-
-    conda install numexpr
+The fork and upstream distribution both provide the ``numexpr`` import. Install
+them in separate environments.
 
 From Source
 ^^^^^^^^^^^
