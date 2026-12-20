@@ -9,11 +9,11 @@ build-backend = "setuptools.build_meta"
 include = ["numexpr"]
 
 [project]
-name = "numexpr"
-description = "Fast numerical expression evaluator for NumPy"
+name = "ellmender-numexpr"
+description = "Unofficial ellmender fork of NumExpr, the fast numerical expression evaluator for NumPy"
 readme = "README.rst"
 authors = [{name = "David M. Cooke, Francesc Alted, and others", email = "blosc@blosc.org"}]
-maintainers = [{ name = "Blosc Development Team", email = "blosc@blosc.org"}]
+maintainers = [{name = "ellmender"}]
 license = "MIT"
 license-files = ["LICENSE.txt", "LICENSES/*"]
 classifiers = [
@@ -39,9 +39,10 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-homepage = "https://github.com/pydata/numexpr"
+homepage = "https://github.com/ellmender/numexpr"
 documentation = "https://numexpr.readthedocs.io"
-repository = "https://github.com/pydata/numexpr"
+repository = "https://github.com/ellmender/numexpr"
+upstream = "https://github.com/pydata/numexpr"
 
 [dependency-groups]
 test = [
